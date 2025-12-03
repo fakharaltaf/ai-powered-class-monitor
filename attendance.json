@@ -19,6 +19,30 @@
         "Ali Rasheed": {
             "time_in": "04:42:40",
             "status": "present"
+        },
+        "gang": {
+            "time_in": "15:26:39",
+            "status": "present"
+        },
+        "mr black": {
+            "time_in": "15:27:49",
+            "status": "present"
+        },
+        "Mog-Fakhar": {
+            "time_in": "15:41:51",
+            "status": "present"
+        },
+        "Crap-Fakhar": {
+            "time_in": "15:43:20",
+            "status": "present"
+        },
+        "Raheela": {
+            "time_in": "16:35:40",
+            "status": "present"
+        },
+        "Raffay": {
+            "time_in": "17:04:19",
+            "status": "present"
         }
     }
 }
