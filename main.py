@@ -747,19 +747,70 @@ def show_management_menu(system):
         else:
             print("\n[!] Invalid option\n")
 
+def find_available_camera():
+    """
+    Try to find an available camera by checking IP camera first,
+    then falling back to system cameras (0-5)
+    """
+    # First try IP camera
+    ip_url = "http://192.168.100.2:8080/video"
+    print(f"Attempting to connect to IP camera at {ip_url}...")
+    cap = cv2.VideoCapture(ip_url)
+    
+    if cap.isOpened():
+        # Verify we can actually read a frame
+        ret, frame = cap.read()
+        if ret and frame is not None:
+            print(f"✓ Connected to IP camera at {ip_url}")
+            return cap, "IP Camera"
+        cap.release()
+    
+    print("⚠ IP camera not available, checking for system cameras...")
+    
+    # Try system cameras (usually 0-5 should be enough)
+    for camera_index in range(6):
+        print(f"  Checking camera index {camera_index}...")
+        cap = cv2.VideoCapture(camera_index)
+        
+        if cap.isOpened():
+            # Set optimal resolution for system cameras
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
+            
+            # Verify we can read a frame
+            ret, frame = cap.read()
+            if ret and frame is not None:
+                # Get actual resolution
+                actual_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+                actual_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+                print(f"✓ Connected to system camera at index {camera_index}")
+                print(f"  Resolution: {actual_width}x{actual_height}")
+                return cap, f"Camera {camera_index}"
+            cap.release()
+    
+    # No cameras found
+    print("\n✗ Error: No cameras found!")
+    print("Troubleshooting:")
+    print("  For IP Camera:")
+    print("    1. Ensure the IP camera app (e.g., DroidCam, IP Webcam) is running")
+    print("    2. Check that the device is on the same network")
+    print("    3. Verify the IP address and port are correct")
+    print("  For System Cameras:")
+    print("    1. Check that a webcam is connected")
+    print("    2. Ensure no other application is using the camera")
+    print("    3. Check camera permissions in system settings")
+    return None, None
+
 def main():
-    url = "http://192.168.100.2:8080/video"
-    cap = cv2.VideoCapture(url)
+    # Find an available camera
+    cap, camera_name = find_available_camera()
     
-    if not cap.isOpened():
-        print(f"Error: Cannot open video stream at {url}")
-        print("Check if:")
-        print("1. The IP camera app is running")
-        print("2. The device is on the same network")
-        print("3. The IP address and port are correct")
-        exit()
+    if cap is None:
+        exit(1)
     
-    print("Connection successful! Starting video feed...")
+    print(f"\n{'='*60}")
+    print(f"  Camera Source: {camera_name}")
+    print(f"{'='*60}")
     print("\nControls:")
     print("  R - Register new face")
     print("  M - Manage registered faces")
