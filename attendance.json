@@ -58,5 +58,29 @@
             "time_in": "17:38:05",
             "status": "present"
         }
+    },
+    "2025-12-08": {
+        "Fakhar": {
+            "time_in": "03:30:51",
+            "status": "present"
+        },
+        "Raheela": {
+            "time_in": "03:30:53",
+            "status": "present"
+        },
+        "Raffay": {
+            "time_in": "03:30:56",
+            "status": "present"
+        }
+    },
+    "2025-12-09": {
+        "F": {
+            "time_in": "00:40:33",
+            "status": "present"
+        },
+        "Raffay": {
+            "time_in": "00:42:56",
+            "status": "present"
+        }
     }
 }
