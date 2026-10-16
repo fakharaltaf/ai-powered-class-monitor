@@ -5,16 +5,14 @@ print("Downloading face detection and recognition models...")
 
 models = [
     {
-        'name': 'deploy.prototxt',
-        'url': 'https://raw.githubusercontent.com/opencv/opencv/master/samples/dnn/face_detector/deploy.prototxt'
+        # YuNet: fast face detector with 5 facial landmarks (used for alignment + head pose)
+        'name': 'face_detection_yunet_2023mar.onnx',
+        'url': 'https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx'
     },
     {
-        'name': 'res10_300x300_ssd_iter_140000.caffemodel',
-        'url': 'https://raw.githubusercontent.com/opencv/opencv_3rdparty/dnn_samples_face_detector_20170830/res10_300x300_ssd_iter_140000.caffemodel'
-    },
-    {
-        'name': 'openface_nn4.small2.v1.t7',
-        'url': 'https://github.com/pyannote/pyannote-data/raw/master/openface.nn4.small2.v1.t7'
+        # SFace: face recognition embeddings (needs OpenCV >= 4.5.4)
+        'name': 'face_recognition_sface_2021dec.onnx',
+        'url': 'https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx'
     }
 ]
 
